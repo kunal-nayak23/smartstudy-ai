@@ -1,82 +1,115 @@
-# SmartStudy AI
+Perfect 👍
+Here is a **SHORT, CLEAN & COPY-PASTE READY README.md** for your project.
 
-Full-stack EdTech hackathon app: personalized study planner, AI-generated quizzes and notes, progress tracking.
+---
 
-Stack
-- Frontend: React + Vite + Tailwind
-- Backend: Node.js + Express
-- Database: Firebase Firestore
-- Auth: Firebase email/password
-- AI: Gemini API (external service) — configure GEMINI_API_KEY
+# 📚 SmartStudy AI
 
-Quick start
+SmartStudy AI is a **full-stack AI-powered EdTech web application** that helps students generate **study plans, quizzes, and notes** using AI, with progress tracking and authentication.
 
-1. Backend
-   - cd backend
-   - copy `.env.example` to `.env` and set `GOOGLE_APPLICATION_CREDENTIALS` to your service account JSON path and set `GEMINI_API_KEY`
-   - npm install
-   - npm run dev
-   - Optional: seed demo data with `npm run seed` (requires valid service account)
+---
 
-2. Frontend
-   - cd frontend
-   - Configure Firebase Web App credentials for the frontend (do NOT use backend or Gemini keys):
-     - For local development, add a runtime config in `frontend/index.html` by setting `window.__FIREBASE_CONFIG__` (example provided in the file)
-     - Alternatively, configure your hosting provider to inject runtime env into `window.__FIREBASE_CONFIG__` before the bundle loads.
-   - npm install
-   - npm run dev
+## 🚀 Features
 
-Note: The frontend intentionally does not read Firebase client config from build-time env (import.meta.env) to avoid leaking or mixing backend keys. If Firebase is not configured, the app will still render and the auth features will be disabled with clear console warnings.
+* 📅 AI Study Planner
+* 🧠 AI Quiz Generator
+* 📝 AI Notes Generator
+* 🔐 Firebase Authentication
+* 📊 Progress Tracking
+* 🌐 Full-stack (React + Node.js)
 
-Demo user and quick demo
-- Use the seed script to create a demo user (`demo_user_001`). This is only for local demos; in production, create real accounts via the signup page.
-- Use the "Use sample" button in the study planner to load a demo-week plan.
+---
 
+## 🛠 Tech Stack
 
-Notes
-- Backend uses Firebase Admin SDK to verify ID tokens and store user progress.
-- Gemini helper (`backend/lib/gemini.js`) includes a placeholder endpoint; replace with your provider's actual endpoint/format and ensure the `GEMINI_API_KEY` env var is set.
-- A seed script (`backend/seed/seed.js`) will add demo data into Firestore when run with appropriate credentials.
+**Frontend**
 
-Firestore schema (suggested)
-- users (collection)
-  - {uid} (doc)
-    - displayName, email
-    - subjects (subcollection) -> subject docs
-    - progress (subcollection) -> { type: 'topic'|'quiz', topic, score?, timestamp }
+* React (Vite)
+* Tailwind CSS
 
-Security
-- For production deploy, use proper CORS origin settings and lock down Firestore rules to authenticated users only.
+**Backend**
 
-Deployment
+* Node.js
+* Express.js
+* Firebase Admin SDK
+* Google Gemini API
 
-Recommended one-click deploy options (templates & instructions):
+---
 
-1) Frontend → Vercel (static)
-- Add the project to Vercel and set the build command to `npm run build` and `dist` as the output directory (`frontend/dist`).
-- Set Environment Variables in Vercel: `VITE_BACKEND_URL` → URL of your backend deployment.
-- Optional: add `frontend/vercel.json` to provide rewrites to your backend. Replace `<BACKEND_URL>` with your deployed backend.
+## ▶️ How to Run Locally
 
-2) Backend → Render (recommended for simplicity)
-- Use the included `render.yaml` (root) to create two services (backend and frontend) via Render's GitHub import.
-- Ensure the following env vars are set on Render for the backend:
-  - `GEMINI_API_KEY` (required)
-  - `GOOGLE_SERVICE_ACCOUNT_BASE64` (recommended) — set this to your base64-encoded Firebase service account JSON.
-  - `FIREBASE_PROJECT_ID`
+### 1️⃣ Backend
 
-3) Backend → Heroku (one-click)
-- Add an `app.json` and `Procfile` in the `backend/` directory. The `app.json` contains environment variable declarations and is a template for the Heroku "Deploy to Heroku" button.
-- For the service account use `GOOGLE_SERVICE_ACCOUNT_BASE64` (base64 of service account JSON) and decode it in `backend/lib/firebaseAdmin.js` (already supported).
+```bash
+cd backend
+npm install
+npm run dev
+```
 
-4) Docker (any provider)
-- A `backend/Dockerfile` is included for container-based deployments.
+Backend runs on:
+👉 `http://localhost:4000`
 
-Notes & security
-- Never store service account JSON directly in repo. Use `GOOGLE_SERVICE_ACCOUNT_BASE64` or `GOOGLE_APPLICATION_CREDENTIALS` pointing to a secure file path on the host.
-- Replace placeholders such as `<GITHUB_REPO>` or `<BACKEND_URL>` before creating deploy buttons.
+Health check:
+👉 `http://localhost:4000/health`
 
-Example env vars summary:
-- Backend (required): `GEMINI_API_KEY`, `GOOGLE_SERVICE_ACCOUNT_BASE64` or `GOOGLE_APPLICATION_CREDENTIALS`, `FIREBASE_PROJECT_ID`
-- Frontend: `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_BACKEND_URL`
+---
 
-This project is hackathon-ready; adapt and extend AI prompts, error handling, and UI for better UX and safety.
+### 2️⃣ Frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend runs on:
+👉 `http://localhost:5173`
+
+---
+
+## 🔑 Environment Variables
+
+### Backend (`backend/.env`)
+
+```env
+PORT=4000
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+### Frontend (`frontend/.env`)
+
+```env
+VITE_BACKEND_URL=http://localhost:4000
+```
+
+---
+
+## 📂 Project Structure
+
+```
+smartstudy-ai/
+├── backend/
+│   ├── routes/
+│   ├── lib/
+│   └── server.js
+├── frontend/
+│   ├── src/
+│   └── vite.config.js
+└── README.md
+```
+
+---
+
+## 🎯 Status
+
+✅ Backend working
+✅ Frontend integrated
+✅ Ready for deployment
+
+---
+
+## 👨‍💻 Author
+
+**Kunal Nayak**
+GitHub: [https://github.com/kunal-nayak23](https://github.com/kunal-nayak23)
+
