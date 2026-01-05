@@ -1,0 +1,14 @@
+# Node
+node_modules/
+
+# Env
+.env
+
+# Firebase service account key
+serviceAccountKey.json
+
+# Vite
+dist/
+
+# Logs
+npm-debug.log*

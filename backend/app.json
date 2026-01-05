@@ -1,0 +1,11 @@
+{
+  "name": "smartstudy-backend",
+  "description": "SmartStudy AI backend for study planner, quiz and notes generation",
+  "repository": "https://github.com/<GITHUB_REPO>",
+  "stack": "container",
+  "env": {
+    "GEMINI_API_KEY": { "description": "Gemini API key", "required": true },
+    "GOOGLE_SERVICE_ACCOUNT_BASE64": { "description": "Base64-encoded Firebase service account JSON. Recommended for Heroku", "required": true },
+    "FIREBASE_PROJECT_ID": { "description": "Firebase project id", "required": true }
+  }
+}
